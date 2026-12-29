@@ -47,6 +47,10 @@
     font-size: 16.5px; padding: 15px 24px; border-radius: 999px;
     box-shadow: 0 4px 18px rgba(30,20,32,.25);
   }
+  .copier {
+    font: 700 16.5px Outfit, system-ui, -apple-system, sans-serif; color: #FBF8FB; background: transparent;
+    border: 1px solid rgba(251,248,251,.55); padding: 14px 24px; border-radius: 999px; cursor: pointer;
+  }
   .lien { color: rgba(251,248,251,.8); font-size: 14px; text-decoration: underline; }
   .pied { font-size: 12px; color: rgba(251,248,251,.5); margin: 6px 0 0; }
   [hidden] { display: none !important; }
@@ -68,6 +72,7 @@
 </p>
 
 <div class="actions">
+  <button class="copier" id="copier" type="button" hidden>Copier le code</button>
   <a class="bouton" id="play" href="https://play.google.com/store/apps/details?id=com.kanuya.app">Google Play</a>
   <a class="bouton" id="store" href="https://apps.apple.com/app/id6819777390">App Store</a>
   <a class="lien" href="https://kanuya.net/">Voir ce qu'est Kanuya</a>
@@ -98,6 +103,17 @@
     el.hidden = false;
     document.getElementById('aide').hidden = false;
     document.title = 'Invitation ' + code + ' · Kanuya';
+
+    // Google Play rend ce code à l'app à sa première ouverture : elle le
+    // propose à l'inscription. L'App Store ne transmet rien : on le copie.
+    document.getElementById('play').href += '&referrer=' + encodeURIComponent('parrain=' + code);
+    var copier = document.getElementById('copier');
+    if (ios && navigator.clipboard) {
+      copier.hidden = false;
+      copier.onclick = function () {
+        navigator.clipboard.writeText(code).then(function () { copier.textContent = 'Code copié'; });
+      };
+    }
 
     // Si l'application est installée, Android l'ouvre directement sur ce lien
     // et cette page ne s'affiche jamais. Sinon on garde le code de côté : la

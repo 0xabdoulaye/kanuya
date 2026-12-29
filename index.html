@@ -321,5 +321,16 @@
   });
 </script>
 
+<script>
+  // Venu d'une invitation (/i/) : le code suit jusqu'à Google Play, qui le rend à l'app.
+  try {
+    var parrain = localStorage.getItem('kanuya:parrain');
+    if (/^[A-Z0-9]{4,10}$/.test(parrain)) {
+      document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?id=com.kanuya.app"]').forEach(function (a) {
+        a.href += '&referrer=' + encodeURIComponent('parrain=' + parrain);
+      });
+    }
+  } catch (e) {}
+</script>
 </body>
 </html>
